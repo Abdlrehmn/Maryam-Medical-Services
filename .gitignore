@@ -1,0 +1,13 @@
+.next/
+node_modules/
+.npm-cache/
+.test-build/
+.visual-review/
+.env*
+!.env.example
+coverage/
+*.tsbuildinfo
+out/
+dist/
+.vercel/
+npm-debug.log*
