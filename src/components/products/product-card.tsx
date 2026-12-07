@@ -16,7 +16,7 @@ export function ProductCard({ product, index = 0 }: { product: SampleProduct; in
           <p className="catalog-product-card__category">{category.name}</p>
           <h3><Link href={`/products/${product.slug}`}>{product.name}</Link></h3>
           <p className="catalog-product-card__description">{product.description}</p>
-          <div className="catalog-product-card__actions"><Link href={`/products/${product.slug}`}>View details <ArrowUpRight aria-hidden="true" size={15} /></Link><Link href={`/request-quote?product=${encodeURIComponent(product.slug)}`}>Request quote</Link></div>
+          <div className="catalog-product-card__actions"><Link className="catalog-product-card__details" href={`/products/${product.slug}`}>View details <ArrowUpRight aria-hidden="true" size={15} /></Link><Link className="catalog-product-card__quote" href={`/request-quote?product=${encodeURIComponent(product.slug)}`}>Request a quote</Link></div>
         </div>
       </article>
     </Reveal>

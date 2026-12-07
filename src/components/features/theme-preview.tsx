@@ -73,8 +73,8 @@ export function ThemePreview() {
           <div className="theme-preview__sample-header"><span>Preview surface</span><span className="theme-preview__sample-indicator"><span /> Live tokens</span></div>
           <Card className="theme-product-card">
             <div className="theme-product-card__image" aria-label="Abstract medical equipment illustration" role="img">
-              <span className="theme-product-card__orbit theme-product-card__orbit--one" />
-              <span className="theme-product-card__orbit theme-product-card__orbit--two" />
+              <span className="theme-product-card__frame theme-product-card__frame--outer" />
+              <span className="theme-product-card__frame theme-product-card__frame--inner" />
               <div className="theme-product-card__device"><span /><span /><span /></div>
               <span className="theme-product-card__image-caption">CARE, CONSIDERED</span>
             </div>

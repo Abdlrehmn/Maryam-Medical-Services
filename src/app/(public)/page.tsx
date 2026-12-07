@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/config/site";
 import {
-  AfterSalesPreview,
-  BrandPreview,
   BusinessIntroduction,
   CategoryShowcase,
   EquipmentRange,
@@ -12,8 +10,6 @@ import {
   HomeContactCTA,
   HomeHero,
   ProcurementProcess,
-  QualityAndService,
-  WhyMMS,
 } from "@/components/sections/homepage-sections";
 
 export const metadata: Metadata = createPageMetadata(
@@ -31,11 +27,7 @@ export default function HomePage() {
       <FeaturedSection />
       <EquipmentRange />
       <EquipmentSolutions />
-      <WhyMMS />
       <ProcurementProcess />
-      <QualityAndService />
-      <BrandPreview />
-      <AfterSalesPreview />
       <FAQPreview />
       <HomeContactCTA />
     </main>

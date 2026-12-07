@@ -24,8 +24,8 @@ export function EquipmentPlaceholder({ glyph, label, className = "" }: { glyph: 
 
   return (
     <div aria-label={`${label} illustrative image placeholder`} className={`equipment-visual equipment-visual--${glyph} ${className}`.trim()} role="img">
-      <span aria-hidden="true" className="equipment-visual__orbit equipment-visual__orbit--one" />
-      <span aria-hidden="true" className="equipment-visual__orbit equipment-visual__orbit--two" />
+      <span aria-hidden="true" className="equipment-visual__frame equipment-visual__frame--outer" />
+      <span aria-hidden="true" className="equipment-visual__frame equipment-visual__frame--inner" />
       <div aria-hidden="true" className="equipment-visual__device">
         <Icon aria-hidden="true" className="equipment-visual__icon" strokeWidth={1.1} />
         <span className="equipment-visual__device-line" />

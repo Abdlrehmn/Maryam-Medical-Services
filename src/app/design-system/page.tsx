@@ -34,8 +34,8 @@ export default function DesignSystemPage() {
             <div className="intro__actions"><a className="button button--primary button--lg" href="#identity-notes">Explore the identity <ArrowUpRight aria-hidden="true" size={17} /></a><span className="intro__caption"><span className="intro__caption-dot" /> Design direction B · Deep green + sage</span></div>
           </div>
           <div className="intro__art" aria-hidden="true">
-            <div className="intro__art-ring intro__art-ring--outer" />
-            <div className="intro__art-ring intro__art-ring--inner" />
+            <div className="intro__art-frame intro__art-frame--outer" />
+            <div className="intro__art-frame intro__art-frame--inner" />
             <div className="intro__art-cross intro__art-cross--one" />
             <div className="intro__art-cross intro__art-cross--two" />
             <div className="intro__art-center"><BrandMark className="brand-logo__mark--art" /><span>MMS · MARYAM<br />MEDICAL SERVICES</span></div>

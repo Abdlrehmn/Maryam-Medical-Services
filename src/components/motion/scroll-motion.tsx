@@ -33,12 +33,120 @@ export function ScrollMotion() {
           const timeline = gsap.timeline({ defaults: { ease: gsapMotion.ease } });
 
           if (eyebrow) timeline.from(eyebrow, { autoAlpha: 0, y: 14, duration: gsapMotion.hero.eyebrow });
-          if (headline.length) timeline.from(headline, { autoAlpha: 0, yPercent: 115, filter: "blur(8px)", duration: gsapMotion.hero.line, stagger: gsapMotion.hero.lineStagger, clearProps: "filter" }, "-=0.22");
+          if (headline.length) timeline.from(headline, { autoAlpha: 0, yPercent: 108, duration: gsapMotion.hero.line, stagger: gsapMotion.hero.lineStagger }, "-=0.22");
           if (copy) timeline.from(copy, { autoAlpha: 0, y: 18, duration: gsapMotion.hero.copy }, "-=0.26");
           if (actions) timeline.from(actions, { autoAlpha: 0, y: 16, duration: gsapMotion.hero.actions }, "-=0.3");
           if (note) timeline.from(note, { autoAlpha: 0, y: 10, duration: gsapMotion.hero.note }, "-=0.25");
-          if (visual) timeline.from(visual, { autoAlpha: 0, clipPath: "inset(0 0 0 12%)", scale: 1.045, duration: gsapMotion.hero.visual }, "-=0.95");
+          if (visual) timeline.from(visual, { autoAlpha: 0, clipPath: "inset(0 0 0 8%)", scale: 1.025, duration: gsapMotion.hero.visual }, "-=0.78");
         }
+
+        const storyHero = root.querySelector<HTMLElement>("[data-story-hero]");
+        if (storyHero) {
+          const progress = { value: 0 };
+          const visual = storyHero.querySelector<HTMLElement>("[data-scene-story]");
+          const copy = storyHero.querySelector<HTMLElement>(".home-hero__copy");
+          if (visual) {
+            visual.dataset.sceneProgress = "0";
+            gsap.to(progress, {
+              value: 1,
+              ease: "none",
+              onUpdate: () => { visual.dataset.sceneProgress = progress.value.toFixed(4); },
+              scrollTrigger: { trigger: storyHero, start: "top top", end: "bottom top", scrub: gsapMotion.story.heroScrub },
+            });
+          }
+          if (copy) gsap.to(copy, {
+            yPercent: -19,
+            autoAlpha: 0.25,
+            ease: "none",
+            scrollTrigger: { trigger: storyHero, start: "top top", end: "bottom top", scrub: gsapMotion.story.copyScrub },
+          });
+        }
+
+        root.querySelectorAll<HTMLElement>("[data-story-section]").forEach((section) => {
+          const kind = section.dataset.storySection;
+          const cardSelector = kind === "categories" ? ".directory-category-card" : kind === "products" ? ".catalog-product-card" : kind === "process" ? ".process-card" : "[data-technical-pathway] > div";
+          const cards = section.querySelectorAll<HTMLElement>(cardSelector);
+          const cardStagger = kind === "process" ? gsapMotion.story.processStagger : gsapMotion.story.cardStagger;
+          if (cards.length) gsap.fromTo(cards, {
+            autoAlpha: 0,
+            y: 54,
+            z: -100,
+            rotateX: -9,
+            transformPerspective: 900,
+          }, {
+            autoAlpha: 1,
+            y: 0,
+            z: 0,
+            rotateX: 0,
+            duration: gsapMotion.story.cardDuration,
+            stagger: cardStagger,
+            ease: gsapMotion.ease,
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: { trigger: section, start: "top 79%", once: true },
+          });
+
+          if (kind === "categories" || kind === "products") {
+            const exitCards = section.querySelectorAll<HTMLElement>(kind === "categories" ? ".directory-category-card" : ".catalog-product-card");
+            if (exitCards.length) gsap.to(exitCards, {
+              autoAlpha: 0.52,
+              y: -24,
+              z: -72,
+              rotateX: 4,
+              stagger: { each: 0.025, from: "end" },
+              ease: "none",
+              scrollTrigger: { trigger: section, start: "bottom 88%", end: "bottom 28%", scrub: 0.65 },
+            });
+          }
+
+          const pathway = section.querySelector<HTMLElement>(".solutions-list__pathway");
+          if (pathway) gsap.fromTo(pathway, { scaleY: 0, transformOrigin: "top center" }, {
+            scaleY: 1,
+            duration: gsapMotion.story.pathwayDuration,
+            ease: gsapMotion.ease,
+            scrollTrigger: { trigger: section, start: "top 72%", once: true },
+          });
+
+          if (kind === "faq") {
+            const items = section.querySelectorAll<HTMLElement>(".faq-item");
+            if (items.length) gsap.fromTo(items, { autoAlpha: 0, y: 16 }, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.52,
+              stagger: 0.065,
+              ease: gsapMotion.ease,
+              clearProps: "transform,opacity,visibility",
+              scrollTrigger: { trigger: section, start: "top 80%", once: true },
+            });
+          }
+
+          if (kind === "equipment-range") {
+            const panels = section.querySelectorAll<HTMLElement>(".equipment-range-section__layout > div:last-child");
+            if (panels.length) gsap.fromTo(panels, { autoAlpha: 0.55, y: 24, z: -48, transformPerspective: 900 }, {
+              autoAlpha: 1,
+              y: 0,
+              z: 0,
+              duration: 0.65,
+              stagger: 0.1,
+              ease: gsapMotion.ease,
+              clearProps: "transform,opacity,visibility",
+              scrollTrigger: { trigger: section, start: "top 78%", once: true },
+            });
+          }
+
+          if (["services", "process", "cta"].includes(kind ?? "")) {
+            gsap.fromTo(section, { clipPath: "inset(9% 0 0 0 round 5px)" }, {
+              clipPath: "inset(0% 0 0 0 round 0px)",
+              ease: "none",
+              scrollTrigger: { trigger: section, start: gsapMotion.story.sectionStart, end: gsapMotion.story.sectionEnd, scrub: gsapMotion.story.sectionScrub },
+            });
+          }
+
+          if (kind === "faq") gsap.fromTo(section, { clipPath: "inset(3% 0 0 0 round 3px)" }, {
+            clipPath: "inset(0% 0 0 0 round 0px)",
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top 90%", end: "top 60%", scrub: 0.65 },
+          });
+        });
 
         root.querySelectorAll<HTMLElement>("[data-motion-page-hero]").forEach((pageHero) => {
           const timeline = gsap.timeline({ defaults: { ease: gsapMotion.ease } });
@@ -47,7 +155,7 @@ export function ScrollMotion() {
           const description = pageHero.querySelector("[data-page-description]");
           const actions = pageHero.querySelector("[data-page-actions]");
           if (eyebrow) timeline.from(eyebrow, { autoAlpha: 0, x: -12, duration: gsapMotion.pageHero.eyebrow });
-          if (heading) timeline.from(heading, { autoAlpha: 0, y: 24, clipPath: "inset(0 0 24% 0)", filter: "blur(5px)", duration: gsapMotion.pageHero.heading, clearProps: "filter" }, "-=0.16");
+          if (heading) timeline.from(heading, { autoAlpha: 0, y: 16, clipPath: "inset(0 0 12% 0)", duration: gsapMotion.pageHero.heading }, "-=0.16");
           if (description) timeline.from(description, { autoAlpha: 0, y: 14, duration: gsapMotion.pageHero.description }, "-=0.24");
           if (actions) timeline.from(actions, { autoAlpha: 0, y: 12, duration: gsapMotion.pageHero.actions }, "-=0.2");
           const crumbs = pageHero.closest(".page-hero")?.querySelectorAll("[data-page-breadcrumbs] li");
@@ -73,14 +181,12 @@ export function ScrollMotion() {
         root.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((section) => {
           const targets = section.querySelectorAll<HTMLElement>("[data-scroll-reveal-item]");
           if (!targets.length) return;
-          gsap.fromTo(targets, { autoAlpha: 0, y: 24, filter: "blur(4px)" }, {
+          gsap.fromTo(targets, { autoAlpha: 0, y: 14 }, {
             autoAlpha: 1,
             y: 0,
-            filter: "blur(0px)",
             duration: gsapMotion.reveal.duration,
             stagger: gsapMotion.reveal.stagger,
             ease: gsapMotion.ease,
-            clearProps: "filter",
             scrollTrigger: { trigger: section, start: "top 86%", once: true },
           });
         });
@@ -132,8 +238,8 @@ export function ScrollMotion() {
       media.add("(min-width: 761px) and (prefers-reduced-motion: no-preference)", () => {
         root.querySelectorAll<HTMLElement>("[data-scroll-parallax]").forEach((element) => {
           const trigger = element.closest<HTMLElement>("[data-scroll-image]") ?? element;
-          gsap.fromTo(element, { yPercent: 8 }, {
-            yPercent: -8,
+          gsap.fromTo(element, { yPercent: 4 }, {
+            yPercent: -4,
             ease: gsapMotion.scrollEase,
             scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: gsapMotion.parallaxScrub },
           });

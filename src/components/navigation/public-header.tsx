@@ -32,6 +32,7 @@ export function PublicHeader() {
   const [mobileCategories, setMobileCategories] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const categoryMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const { scrollY, scrollYProgress } = useScroll();
 
@@ -70,8 +71,8 @@ export function PublicHeader() {
           <nav aria-label="Primary navigation" className="public-site-nav">
             <DesktopLink href="/" label="Home" active={pathname === "/"} onClick={closeDesktopNavigation} />
             <DesktopLink href="/products" label="Products" active={productRouteIsActive(pathname)} onClick={closeDesktopNavigation} />
-            <div className="public-site-nav__menu" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDesktopMenu(false); }}>
-              <button aria-controls="category-mega-menu" aria-current={categoriesActive ? "page" : undefined} aria-expanded={desktopMenu} className={categoriesActive ? "is-active" : ""} onClick={() => setDesktopMenu((open) => !open)} type="button">
+            <div className="public-site-nav__menu" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDesktopMenu(false); }} onKeyDown={(event) => { if (event.key === "Escape") { setDesktopMenu(false); categoryMenuButtonRef.current?.focus(); } }}>
+              <button aria-controls="category-mega-menu" aria-current={categoriesActive ? "page" : undefined} aria-expanded={desktopMenu} aria-haspopup="true" className={categoriesActive ? "is-active" : ""} onClick={() => setDesktopMenu((open) => !open)} ref={categoryMenuButtonRef} type="button">
                 Categories <ChevronDown aria-hidden="true" size={14} />
                 {categoriesActive && <motion.span className="public-site-nav__indicator" layoutId="mms-active-nav" transition={{ duration: motionDuration.quick, ease: motionEase.standard }} />}
               </button>
@@ -89,6 +90,7 @@ export function PublicHeader() {
             <WhatsAppLink ariaLabel="Chat with MMS on WhatsApp" className="public-site-header__whatsapp" icon={false}>WhatsApp</WhatsAppLink>
             <Link aria-current={pathMatches(pathname, "/request-quote") ? "page" : undefined} className={`button-primary public-site-header__quote${pathMatches(pathname, "/request-quote") ? " is-active" : ""}`} href="/request-quote" onClick={closeDesktopNavigation}>Request a quote <ArrowRight aria-hidden="true" size={15} /></Link>
           </div>
+          <Link aria-current={pathMatches(pathname, "/request-quote") ? "page" : undefined} className="public-site-header__mobile-quote" href="/request-quote" onClick={closeMobileNavigation}>Request a quote <ArrowRight aria-hidden="true" size={14} /></Link>
           <button aria-controls="mobile-site-navigation" aria-expanded={mobileMenu} aria-label={mobileMenu ? "Close navigation" : "Open navigation"} className="public-site-header__toggle" onClick={() => setMobileMenu((open) => !open)} ref={menuButtonRef} type="button">{mobileMenu ? <X aria-hidden="true" size={21} /> : <Menu aria-hidden="true" size={21} />}</button>
         </div>
         <AnimatePresence initial={false}>

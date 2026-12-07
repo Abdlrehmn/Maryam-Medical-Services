@@ -12,6 +12,7 @@
     "test:site": "tsc --ignoreConfig --module Node16 --moduleResolution Node16 --target ES2022 --types node --esModuleInterop --strict --skipLibCheck --outDir .test-build tests/site.test.ts && node --test .test-build/tests/site.test.js"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "gsap": "3.15.1",
     "lucide-react": "1.87.0",
     "motion": "^15.0.1",
@@ -25,6 +26,7 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@types/three": "^0.187.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.5",

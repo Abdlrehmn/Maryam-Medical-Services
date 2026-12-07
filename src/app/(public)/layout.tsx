@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CustomCursor } from "@/components/navigation/custom-cursor";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FloatingWhatsApp } from "@/components/shared/whatsapp-link";
+import { RouteTransitionProvider } from "@/components/motion/route-transition-provider";
 import "./website.css";
 
 export const metadata: Metadata = {
@@ -17,12 +18,14 @@ export const metadata: Metadata = {
 export default function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <MotionProvider>
-      <PublicHeader />
-      {children}
-      <SiteFooter />
-      <CustomCursor />
-      <FloatingWhatsApp />
-      <BackToTop />
+      <RouteTransitionProvider>
+        <PublicHeader />
+        {children}
+        <SiteFooter />
+        <CustomCursor />
+        <FloatingWhatsApp />
+        <BackToTop />
+      </RouteTransitionProvider>
     </MotionProvider>
   );
 }

@@ -1,12 +1,26 @@
 import type { Metadata } from "next";
 import { defaultTheme } from "@/features/theme/default-theme";
 import { themeToStyle } from "@/features/theme/theme-style";
+import { siteName, siteUrl } from "@/config/site";
 import "./globals.css";
 import "./public-site.css";
 
 export const metadata: Metadata = {
-  title: "MMS | Maryam Medical Services",
+  metadataBase: siteUrl,
+  title: { default: `${siteName} | Medical Equipment & Healthcare Supply`, template: `%s | ${siteName}` },
   description: "Medical equipment, healthcare supplies and procurement support from Maryam Medical Services.",
+  openGraph: {
+    title: `${siteName} | Medical Equipment & Healthcare Supply`,
+    description: "Medical equipment, healthcare supplies and procurement support from Maryam Medical Services.",
+    siteName,
+    type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: `${siteName} | Medical Equipment & Healthcare Supply`,
+    description: "Medical equipment, healthcare supplies and procurement support from Maryam Medical Services.",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
