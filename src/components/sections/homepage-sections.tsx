@@ -7,8 +7,9 @@ import { FAQAccordion } from "@/components/shared/faq-accordion";
 import { SectionTitle } from "@/components/shared/page-structure";
 import { Reveal } from "@/components/motion/reveal";
 import { SupportingImage } from "@/components/media/supporting-image";
-import { MagneticLink } from "@/components/shared/magnetic-link";
+import { Magnetic } from "@/components/shared/magnetic-link";
 import { TextMaskReveal } from "@/components/motion/split-text";
+import { Parallax } from "@/components/motion/parallax";
 import { HeroSceneHost } from "@/components/3d/hero-scene-host";
 
 const approach = [
@@ -28,19 +29,16 @@ export function HomeHero() {
           <h1 aria-label="Medical equipment for thoughtful care.">
             <TextMaskReveal className="home-hero__headline-line"><span data-hero-line>Medical</span></TextMaskReveal>
             <TextMaskReveal className="home-hero__headline-line"><span data-hero-line>equipment for</span></TextMaskReveal>
-            <TextMaskReveal className="home-hero__headline-line"><span data-hero-line><em>thoughtful care.</em></span></TextMaskReveal>
+            <TextMaskReveal className="home-hero__headline-line"><span data-hero-line><em data-hero-care>thoughtful care.</em></span></TextMaskReveal>
           </h1>
           <p data-hero-copy>Explore medical equipment, parts and healthcare supply examples, then share the requirements that matter to your facility.</p>
           <div className="home-hero__actions" data-hero-actions>
-            <MagneticLink className="button-primary button-primary--hero" href="/products">Explore equipment <ArrowRight aria-hidden="true" size={17} /></MagneticLink>
+            <Magnetic className="button-primary button-primary--hero" href="/products">Explore equipment <ArrowRight aria-hidden="true" size={17} /></Magnetic>
             <Link className="button-text" href="/request-quote">Request a quote <ArrowUpRight aria-hidden="true" size={16} /></Link>
           </div>
           <div className="home-hero__disclaimer" data-hero-note><Check aria-hidden="true" size={15} />Product examples are illustrative; current MMS inventory is unconfirmed.</div>
         </div>
-        <div className="home-hero__visual" data-hero-visual data-scene-story>
-          <HeroSceneHost />
-          <div aria-hidden="true" className="home-hero__image-index"><span>01 / 03</span><span>Precision / Care</span></div>
-        </div>
+        <div className="home-hero__visual" data-hero-visual data-scene-story><HeroSceneHost /></div>
         <a aria-label="Scroll to learn about MMS" className="home-hero__scroll" href="#home-introduction"><span>Scroll to explore</span><span className="home-hero__scroll-line" /></a>
       </div>
     </section>
@@ -60,7 +58,7 @@ export function FeaturedSection() {
 }
 
 export function EquipmentRange() {
-  return <section className="equipment-range-section section-space" data-story-section="equipment-range"><div className="page-shell equipment-range-section__layout"><Reveal className="equipment-range-section__visual" variant="image"><SupportingImage className="equipment-range-section__image" image="clinicalRoom" /></Reveal><div><p className="eyebrow">New and refurbished equipment</p><h2>Explore the route that fits your <em>requirement.</em></h2><p>New equipment procurement and refurbished sourcing can be discussed by item. Exact models, condition, specifications, documentation and availability require confirmation.</p><div className="equipment-range-section__links"><Link className="text-action" href="/products">Explore equipment examples <ArrowRight aria-hidden="true" size={16} /></Link><Link className="text-action" href="/refurbished-equipment">Refurbished equipment guide <ArrowRight aria-hidden="true" size={16} /></Link></div></div></div></section>;
+  return <section className="equipment-range-section section-space" data-story-section="equipment-range"><div className="page-shell equipment-range-section__layout"><Reveal className="equipment-range-section__visual" variant="image"><Parallax className="equipment-range-section__parallax" strength={12}><SupportingImage className="equipment-range-section__image" image="clinicalRoom" /></Parallax></Reveal><div><p className="eyebrow">New and refurbished equipment</p><h2>Explore the route that fits your <em>requirement.</em></h2><p>New equipment procurement and refurbished sourcing can be discussed by item. Exact models, condition, specifications, documentation and availability require confirmation.</p><div className="equipment-range-section__links"><Link className="text-action" href="/products">Explore equipment examples <ArrowRight aria-hidden="true" size={16} /></Link><Link className="text-action" href="/refurbished-equipment">Refurbished equipment guide <ArrowRight aria-hidden="true" size={16} /></Link></div></div></div></section>;
 }
 
 export function EquipmentSolutions() {
@@ -68,7 +66,7 @@ export function EquipmentSolutions() {
 }
 
 export function ProcurementProcess() {
-  return <section className="process-section section-space" data-story-section="process"><div className="page-shell"><div className="section-heading-line"><SectionTitle eyebrow="A clear process" title={<>From inquiry to <em>confirmed details.</em></>} description="A simple framework for preparing a product or equipment conversation." /><Link className="text-action" href="/request-quote">Prepare a quote request <ArrowRight aria-hidden="true" size={16} /></Link></div><div className="process-grid">{approach.map((step, index) => { const Icon = step.icon; return <Reveal delay={index * 0.07} key={step.title}><article className="process-card" data-tilt-card><span className="process-card__number">0{index + 1}</span><Icon aria-hidden="true" size={22} strokeWidth={1.5} /><h3>{step.title}</h3><p>{step.text}</p></article></Reveal>; })}</div></div></section>;
+  return <section className="process-section section-space" data-story-section="process"><div className="page-shell"><div className="section-heading-line"><SectionTitle eyebrow="A clear process" title={<>From inquiry to <em>confirmed details.</em></>} description="A simple framework for preparing a product or equipment conversation." /><Link className="text-action" href="/request-quote">Prepare a quote request <ArrowRight aria-hidden="true" size={16} /></Link></div><div className="process-grid"><svg aria-hidden="true" className="process-grid__connector" focusable="false" preserveAspectRatio="none" viewBox="0 0 100 1"><path data-process-connector d="M 16.66 0.5 H 83.34" pathLength="1" /></svg>{approach.map((step, index) => { const Icon = step.icon; return <Reveal delay={index * 0.07} key={step.title}><article className="process-card" data-tilt-card><span className="process-card__number">0{index + 1}</span><Icon aria-hidden="true" size={22} strokeWidth={1.5} /><h3>{step.title}</h3><p>{step.text}</p></article></Reveal>; })}</div></div></section>;
 }
 
 export function FAQPreview() {
@@ -77,6 +75,6 @@ export function FAQPreview() {
 }
 
 export function HomeContactCTA() {
-  return <section className="home-contact-cta" data-story-section="cta"><div className="page-shell home-contact-cta__inner"><div><p className="eyebrow">Start a conversation</p><h2>What does your facility <em>need?</em></h2><p>Prepare the details for a product or equipment inquiry. The current forms are frontend previews and do not transmit requests.</p></div><MagneticLink className="button-primary button-primary--light" href="/contact">Connect with MMS <ArrowRight aria-hidden="true" size={16} /></MagneticLink><Link className="home-contact-cta__contact" href="/request-quote"><MessageSquareText aria-hidden="true" size={17} /> Request a quote</Link></div></section>;
+  return <section className="home-contact-cta" data-story-section="cta"><div className="page-shell home-contact-cta__inner"><div><p className="eyebrow">Start a conversation</p><h2>What does your facility <em>need?</em></h2><p>Prepare the details for a product or equipment inquiry. The current forms are frontend previews and do not transmit requests.</p></div><Magnetic className="button-primary button-primary--light" href="/contact">Connect with MMS <ArrowRight aria-hidden="true" size={17} /></Magnetic><Link className="home-contact-cta__contact" href="/request-quote"><MessageSquareText aria-hidden="true" size={17} /> Request a quote</Link></div></section>;
 }
 

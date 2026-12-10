@@ -32,5 +32,5 @@ export function WhatsAppLink({
 }
 
 export function FloatingWhatsApp() {
-  return <WhatsAppLink aria-label="Chat with MMS on WhatsApp" className="floating-whatsapp" />;
+  return <WhatsAppLink ariaLabel="Chat with MMS on WhatsApp" className="floating-whatsapp" />;
 }

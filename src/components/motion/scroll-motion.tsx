@@ -30,6 +30,7 @@ export function ScrollMotion() {
           const actions = hero.querySelector("[data-hero-actions]");
           const note = hero.querySelector("[data-hero-note]");
           const visual = hero.querySelector("[data-hero-visual]");
+          const carePhrase = hero.querySelector<HTMLElement>("[data-hero-care]");
           const timeline = gsap.timeline({ defaults: { ease: gsapMotion.ease } });
 
           if (eyebrow) timeline.from(eyebrow, { autoAlpha: 0, y: 14, duration: gsapMotion.hero.eyebrow });
@@ -37,6 +38,7 @@ export function ScrollMotion() {
           if (copy) timeline.from(copy, { autoAlpha: 0, y: 18, duration: gsapMotion.hero.copy }, "-=0.26");
           if (actions) timeline.from(actions, { autoAlpha: 0, y: 16, duration: gsapMotion.hero.actions }, "-=0.3");
           if (note) timeline.from(note, { autoAlpha: 0, y: 10, duration: gsapMotion.hero.note }, "-=0.25");
+          if (carePhrase) timeline.call(() => carePhrase.classList.add("is-revealed"), [], "-=0.18");
           if (visual) timeline.from(visual, { autoAlpha: 0, clipPath: "inset(0 0 0 8%)", scale: 1.025, duration: gsapMotion.hero.visual }, "-=0.78");
         }
 
@@ -60,7 +62,27 @@ export function ScrollMotion() {
             ease: "none",
             scrollTrigger: { trigger: storyHero, start: "top top", end: "bottom top", scrub: gsapMotion.story.copyScrub },
           });
+          const scrollCue = storyHero.querySelector<HTMLElement>(".home-hero__scroll");
+          if (scrollCue) gsap.to(scrollCue, {
+            y: 10,
+            autoAlpha: 0,
+            ease: "none",
+            scrollTrigger: { trigger: storyHero, start: "top top", end: "top -18%", scrub: 0.35 },
+          });
         }
+
+        root.querySelectorAll<HTMLElement>("main section h1, main section h2, main section h3").forEach((heading) => {
+          if (heading.closest("[data-motion-reveal], [data-scroll-reveal], [data-motion-page-hero], [data-cinematic-hero], [data-motion-split]")) return;
+          gsap.fromTo(heading, { autoAlpha: 0, y: 26, filter: "blur(4px)" }, {
+            autoAlpha: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: gsapMotion.reveal.duration,
+            ease: gsapMotion.ease,
+            clearProps: "transform,opacity,visibility,filter",
+            scrollTrigger: { trigger: heading, start: "top 85%", once: true },
+          });
+        });
 
         root.querySelectorAll<HTMLElement>("[data-story-section]").forEach((section) => {
           const kind = section.dataset.storySection;
@@ -69,9 +91,9 @@ export function ScrollMotion() {
           const cardStagger = kind === "process" ? gsapMotion.story.processStagger : gsapMotion.story.cardStagger;
           if (cards.length) gsap.fromTo(cards, {
             autoAlpha: 0,
-            y: 54,
-            z: -100,
-            rotateX: -9,
+            y: 36,
+            z: -72,
+            rotateX: -6,
             transformPerspective: 900,
           }, {
             autoAlpha: 1,
@@ -116,6 +138,24 @@ export function ScrollMotion() {
               ease: gsapMotion.ease,
               clearProps: "transform,opacity,visibility",
               scrollTrigger: { trigger: section, start: "top 80%", once: true },
+            });
+          }
+
+          if (kind === "process") {
+            const connector = section.querySelector<SVGPathElement>("[data-process-connector]");
+            if (connector) gsap.fromTo(connector, { strokeDashoffset: 1 }, {
+              strokeDashoffset: 0,
+              duration: gsapMotion.story.pathwayDuration,
+              ease: gsapMotion.ease,
+              scrollTrigger: { trigger: section, start: "top 74%", once: true },
+            });
+            section.querySelectorAll<HTMLElement>(".process-card").forEach((card) => {
+              ScrollTrigger.create({
+                trigger: card,
+                start: "center 58%",
+                end: "center 42%",
+                toggleClass: { targets: card, className: "process-card--active" },
+              });
             });
           }
 

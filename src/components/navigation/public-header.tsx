@@ -65,7 +65,7 @@ export function PublicHeader() {
 
   return (
     <>
-      <header className={`public-site-header${scrolled ? " public-site-header--scrolled" : ""}`}>
+      <motion.header animate={{ opacity: 1, y: 0 }} className={`public-site-header${scrolled ? " public-site-header--scrolled" : ""}`} initial={false} transition={{ duration: motionDuration.reveal, ease: motionEase.enter }}>
         <div className="public-site-header__inner page-shell">
           <BrandLogo className="public-site-header__brand" onClick={closeDesktopNavigation} />
           <nav aria-label="Primary navigation" className="public-site-nav">
@@ -79,7 +79,7 @@ export function PublicHeader() {
               <AnimatePresence>
                 {desktopMenu && <motion.div animate={{ opacity: 1, y: 0 }} className="category-mega-menu" exit={{ opacity: 0, y: 8 }} id="category-mega-menu" initial={{ opacity: 0, y: 8 }} transition={{ duration: motionDuration.quick, ease: motionEase.enter }}>
                   <div className="category-mega-menu__intro"><p className="eyebrow">Browse by care setting</p><h2>Equipment categories</h2><p>Examples are illustrative. Confirm product details and availability with MMS.</p><Link href="/categories" onClick={() => setDesktopMenu(false)}>All categories <ArrowRight aria-hidden="true" size={15} /></Link></div>
-                  <div className="category-mega-menu__links">{categories.map((category) => <Link href={`/categories/${category.slug}`} key={category.slug} onClick={() => setDesktopMenu(false)}>{category.name}<ArrowRight aria-hidden="true" size={13} /></Link>)}</div>
+                  <div className="category-mega-menu__links">{categories.map((category, index) => <motion.div animate={{ opacity: 1, y: 0 }} initial={{ opacity: 0, y: 8 }} key={category.slug} transition={{ delay: Math.min(index, 7) * 0.045, duration: motionDuration.quick, ease: motionEase.enter }}><Link href={`/categories/${category.slug}`} onClick={() => setDesktopMenu(false)}>{category.name}<ArrowRight aria-hidden="true" size={13} /></Link></motion.div>)}</div>
                 </motion.div>}
               </AnimatePresence>
             </div>
@@ -111,7 +111,7 @@ export function PublicHeader() {
             </nav>
           </motion.div>}
         </AnimatePresence>
-      </header>
+      </motion.header>
       <motion.div aria-hidden="true" className="scroll-progress" style={{ scaleX: scrollYProgress }} />
     </>
   );

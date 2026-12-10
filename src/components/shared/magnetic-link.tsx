@@ -1,7 +1,7 @@
 "use client";
 
 import Link, { type LinkProps } from "next/link";
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 
 type MagneticLinkProps = LinkProps & {
   children: ReactNode;
@@ -12,6 +12,10 @@ type MagneticLinkProps = LinkProps & {
 export function MagneticLink({ children, className = "", ariaLabel, ...props }: MagneticLinkProps) {
   const linkRef = useRef<HTMLAnchorElement>(null);
   const frameRef = useRef<number>(0);
+
+  useEffect(() => () => {
+    if (frameRef.current) cancelAnimationFrame(frameRef.current);
+  }, []);
 
   function onPointerMove(event: PointerEvent<HTMLAnchorElement>) {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -34,3 +38,5 @@ export function MagneticLink({ children, className = "", ariaLabel, ...props }: 
 
   return <Link {...props} aria-label={ariaLabel} className={`magnetic-link ${className}`.trim()} onPointerLeave={onPointerLeave} onPointerMove={onPointerMove} ref={linkRef}>{children}</Link>;
 }
+
+export const Magnetic = MagneticLink;

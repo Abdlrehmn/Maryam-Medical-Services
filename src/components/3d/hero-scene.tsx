@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Color, Group, Mesh, MeshPhysicalMaterial, PerspectiveCamera } from "three";
 
-function ClinicalAssembly({ reducedMotion, compact, storyScene }: { reducedMotion: boolean; compact: boolean; storyScene: MutableRefObject<HTMLElement | null> }) {
+function ClinicalAssembly({ reducedMotion, compact, stage, storyScene }: { reducedMotion: boolean; compact: boolean; stage: number; storyScene: MutableRefObject<HTMLElement | null> }) {
   const chassis = useRef<Group>(null);
   const frame = useRef<Group>(null);
   const display = useRef<Group>(null);
@@ -41,18 +41,20 @@ function ClinicalAssembly({ reducedMotion, compact, storyScene }: { reducedMotio
     if (!reducedMotion) {
       const showcaseTurn = Math.sin(state.clock.elapsedTime * 0.17) * 0.025;
       const pointerScale = compact ? 0.065 : 0.13;
-      chassis.current.rotation.y += (pointer.x * pointerScale + showcaseTurn - chassis.current.rotation.y) * Math.min(1, delta * 1.8);
+      const stageTurn = stage === 1 ? 0.055 : stage === 2 ? -0.055 : 0;
+      chassis.current.rotation.y += (pointer.x * pointerScale + showcaseTurn + stageTurn - chassis.current.rotation.y) * Math.min(1, delta * 1.8);
       chassis.current.rotation.x += (-pointer.y * pointerScale * 0.55 - chassis.current.rotation.x) * Math.min(1, delta * 1.8);
     }
-    frame.current.position.x = -ease * 0.74;
-    frame.current.rotation.z = ease * 0.14;
+    const stageOffset = stage === 1 ? 0.055 : stage === 2 ? -0.055 : 0;
+    frame.current.position.x = -ease * 0.74 + stageOffset;
+    frame.current.rotation.z = ease * 0.14 + stageOffset * 0.24;
     display.current.position.x = ease * 0.24;
     display.current.position.y = 0.1 + ease * 0.58;
     display.current.rotation.y = -ease * 0.24;
     sideModule.current.position.x = 0.94 + ease * 0.72;
     sideModule.current.position.y = -0.24 - ease * 0.28;
     sideModule.current.rotation.y = ease * 0.42;
-    const targetZ = 6.4 + ease * 0.75;
+    const targetZ = (stage === 1 ? 6.22 : stage === 2 ? 6.58 : 6.4) + ease * 0.75;
     camera.current.position.z += (targetZ - camera.current.position.z) * Math.min(1, delta * 2.2);
     camera.current.position.y += ((-0.12 - ease * 0.18 + pointer.y * 0.07) - camera.current.position.y) * Math.min(1, delta * 1.6);
     camera.current.lookAt(ease * 0.12, -0.08, 0);
@@ -111,7 +113,7 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export default function HeroScene() {
+export default function HeroScene({ stage = 0 }: { stage?: number }) {
   const host = useRef<HTMLDivElement>(null);
   const storyScene = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(false);
@@ -148,7 +150,7 @@ export default function HeroScene() {
             <directionalLight color="#70a99a" intensity={1.6} position={[-4, 1, 2]} />
             <pointLight color="#dbece2" intensity={8} distance={7} position={[1, 2, 2]} />
             <mesh position={[0, -1.98, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow={!compact}><planeGeometry args={[6, 3]} /><meshStandardMaterial color="#183a34" roughness={0.86} /></mesh>
-            <ClinicalAssembly compact={compact} reducedMotion={reducedMotion} storyScene={storyScene} />
+            <ClinicalAssembly compact={compact} reducedMotion={reducedMotion} stage={stage} storyScene={storyScene} />
           </Suspense>
         </Canvas>
       </SceneErrorBoundary>}

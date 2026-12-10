@@ -2,12 +2,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppLink } from "@/components/shared/whatsapp-link";
+import { JsonLd } from "@/components/shared/json-ld";
+import { siteUrl } from "@/config/site";
 
 export type BreadcrumbItem = { label: string; href?: string };
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="page-breadcrumbs" data-page-breadcrumbs>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.label, ...(item.href ? { item: new URL(item.href, siteUrl).toString() } : {}) })) }} />
       <ol>{items.map((item, index) => <li key={`${item.label}-${index}`}>
         {item.href && index < items.length - 1 ? <Link href={item.href}>{item.label}</Link> : <span aria-current={index === items.length - 1 ? "page" : undefined}>{item.label}</span>}
       </li>)}</ol>

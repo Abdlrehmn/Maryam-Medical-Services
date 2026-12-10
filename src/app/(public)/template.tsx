@@ -7,8 +7,8 @@ export default function PublicTemplate({ children }: { children: ReactNode }) {
   return (
     <motion.div
       className="public-motion-scope"
-      initial={{ opacity: 0, y: 10, clipPath: "inset(0 0 3% 0)" }}
-      animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+      initial={{ y: 10 }}
+      animate={{ y: 0 }}
       transition={{ duration: motionDuration.reveal, ease: motionEase.enter }}
     >
       <ScrollMotion />

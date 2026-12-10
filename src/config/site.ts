@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://maryam-medical-services.vercel.app";
+const fallbackSiteUrl = "https://maryam-medical-services.vercel.app";
 
-function resolveSiteUrl(): URL | undefined {
-  if (!configuredSiteUrl) return undefined;
-
+function resolveSiteUrl(): URL {
   try {
-    return new URL(configuredSiteUrl);
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL || fallbackSiteUrl);
   } catch {
-    return undefined;
+    return new URL(fallbackSiteUrl);
   }
 }
 
-export const siteUrl = resolveSiteUrl() ?? new URL("https://maryam-medical-services.vercel.app");
+export const siteUrl = resolveSiteUrl();
 export const siteName = "Maryam Medical Services";
 
 export function resolveWhatsAppUrl(
@@ -40,8 +38,8 @@ export function createPageMetadata(title: string, description: string, path: str
   return {
     title,
     description,
-    alternates: siteUrl ? { canonical: path } : undefined,
-    openGraph: { title, description, siteName, type: "website", ...(siteUrl ? { url: new URL(path, siteUrl) } : {}) },
-    twitter: { card: "summary", title, description },
+    alternates: { canonical: path },
+    openGraph: { title, description, siteName, type: "website", url: new URL(path, siteUrl), images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteName }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/twitter-image"] },
   };
 }

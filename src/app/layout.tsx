@@ -15,9 +15,11 @@ export const metadata: Metadata = {
     siteName,
     type: "website",
     url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteName }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/twitter-image"],
     title: `${siteName} | Medical Equipment & Healthcare Supply`,
     description: "Medical equipment, healthcare supplies and procurement support from Maryam Medical Services.",
   },

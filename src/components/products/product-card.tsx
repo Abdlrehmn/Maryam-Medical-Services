@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { categories, type SampleProduct } from "@/features/catalog/catalog-data";
 import { ProductImagePlaceholder } from "@/components/placeholders/equipment-placeholders";
 import { Reveal } from "@/components/motion/reveal";
+import { Magnetic } from "@/components/shared/magnetic-link";
 
 export function ProductCard({ product, index = 0 }: { product: SampleProduct; index?: number }) {
   const category = categories.find((item) => item.slug === product.categorySlug);
@@ -16,7 +17,7 @@ export function ProductCard({ product, index = 0 }: { product: SampleProduct; in
           <p className="catalog-product-card__category">{category.name}</p>
           <h3><Link href={`/products/${product.slug}`}>{product.name}</Link></h3>
           <p className="catalog-product-card__description">{product.description}</p>
-          <div className="catalog-product-card__actions"><Link className="catalog-product-card__details" href={`/products/${product.slug}`}>View details <ArrowUpRight aria-hidden="true" size={15} /></Link><Link className="catalog-product-card__quote" href={`/request-quote?product=${encodeURIComponent(product.slug)}`}>Request a quote</Link></div>
+          <div className="catalog-product-card__actions"><Link className="catalog-product-card__details" href={`/products/${product.slug}`}>View details <ArrowUpRight aria-hidden="true" size={15} /></Link><Magnetic className="catalog-product-card__quote" href={`/request-quote?product=${encodeURIComponent(product.slug)}`}>Request a quote</Magnetic></div>
         </div>
       </article>
     </Reveal>

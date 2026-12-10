@@ -9,7 +9,7 @@ import { defaultTheme } from "@/features/theme/default-theme";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionShowcase } from "@/components/ui/motion-showcase";
 
-export const metadata: Metadata = { title: "Design System Preview", description: "Internal MMS brand, theme and interface foundation reference." };
+export const metadata: Metadata = { title: "Design System Preview", description: "Internal MMS brand, theme and interface foundation reference.", robots: { index: false, follow: false } };
 
 const swatches = [
   ["Primary", defaultTheme.colors.primary],

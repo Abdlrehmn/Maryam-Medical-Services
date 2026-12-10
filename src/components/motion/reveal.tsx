@@ -8,11 +8,12 @@ export function Reveal({ children, className, delay = 0, variant = "rise", layou
   return (
     <motion.div
       className={className}
+      data-motion-reveal
       layout={layout || undefined}
       initial="hidden"
       variants={revealVariants[variant]}
       whileInView="visible"
-      viewport={{ once, amount, margin: "0px 0px -32px 0px" }}
+      viewport={{ once, amount: Math.max(amount, 0.15), margin: "0px 0px -24px 0px" }}
       transition={{ duration: variant === "image" || variant === "wipe" ? motionDuration.reveal : motionDuration.standard, delay, ease: motionEase.enter }}
     >
       {children}

@@ -1,25 +1,36 @@
 export const motionDuration = {
-  quick: 0.16,
-  standard: 0.34,
-  reveal: 0.5,
-  slow: 0.68,
+  quick: 0.2,
+  standard: 0.56,
+  reveal: 0.68,
+  slow: 0.84,
 } as const;
 
 export const motionEase = {
   enter: [0.22, 1, 0.36, 1],
-  standard: [0.2, 0.75, 0.25, 1],
-  soft: [0.33, 1, 0.68, 1],
+  standard: [0.22, 1, 0.36, 1],
+  soft: [0.22, 1, 0.36, 1],
+} as const;
+
+export const motionStagger = {
+  tight: 0.06,
+  standard: 0.085,
+  relaxed: 0.12,
+} as const;
+
+export const motionDistance = {
+  subtle: 16,
+  reveal: 30,
 } as const;
 
 export const gsapMotion = {
-  ease: "power2.out",
+  ease: "power3.out",
   scrollEase: "none",
   route: { cover: 0.29, reveal: 0.38, stagger: 0.035, rotation: 24, exitRotation: 22, perspective: 1100, maxWait: 1.4 },
-  story: { cardDuration: 0.75, cardStagger: 0.085, processStagger: 0.16, pathwayDuration: 0.9, heroScrub: 0.8, copyScrub: 0.65, sectionStart: "top 88%", sectionEnd: "top 47%", sectionScrub: 0.55 },
+  story: { cardDuration: 0.72, cardStagger: motionStagger.standard, processStagger: motionStagger.relaxed, pathwayDuration: 0.86, heroScrub: 0.8, copyScrub: 0.65, sectionStart: "top 85%", sectionEnd: "top 47%", sectionScrub: 0.55 },
   hero: { eyebrow: 0.38, line: 0.62, lineStagger: 0.1, copy: 0.4, actions: 0.36, note: 0.28, visual: 0.82 },
   pageHero: { eyebrow: 0.32, heading: 0.56, description: 0.38, actions: 0.34, breadcrumb: 0.24, breadcrumbStagger: 0.028 },
   product: { eyebrow: 0.38, category: 0.4, description: 0.5, notice: 0.42, actions: 0.42, fact: 0.38, factStagger: 0.07 },
-  reveal: { duration: 0.44, stagger: 0.055 },
+  reveal: { duration: motionDuration.standard, stagger: motionStagger.tight },
   image: 0.76,
   line: 0.62,
   split: { word: 0.56, wordStagger: 0.045, character: 0.38, characterStagger: 0.015 },
@@ -28,11 +39,11 @@ export const gsapMotion = {
 
 export const revealVariants = {
   rise: {
-    hidden: { opacity: 0, y: 14 },
+    hidden: { opacity: 0, y: motionDistance.reveal },
     visible: { opacity: 1, y: 0 },
   },
   soft: {
-    hidden: { opacity: 0, y: 8 },
+    hidden: { opacity: 0, y: motionDistance.subtle },
     visible: { opacity: 1, y: 0 },
   },
   image: {
@@ -44,7 +55,7 @@ export const revealVariants = {
     visible: { opacity: 1, x: 0 },
   },
   blur: {
-    hidden: { opacity: 0, y: 14, filter: "blur(8px)" },
+    hidden: { opacity: 0, y: motionDistance.subtle, filter: "blur(4px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)" },
   },
   scale: {
@@ -59,10 +70,10 @@ export const revealVariants = {
 
 export const staggerVariants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.075, delayChildren: 0.08 } },
+  visible: { transition: { staggerChildren: motionStagger.standard, delayChildren: 0.04 } },
 } as const;
 
 export const staggerItemVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: motionDistance.subtle },
   visible: { opacity: 1, y: 0, transition: { duration: motionDuration.standard, ease: motionEase.enter } },
 } as const;
