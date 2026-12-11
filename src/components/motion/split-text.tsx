@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import * as motion from "motion/react-client";
 import { motionDuration, motionEase } from "@/features/motion/motion-tokens";
 
@@ -10,9 +10,12 @@ export function SplitText({ text, mode = "words", className = "" }: { text: stri
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" className="split-text__visual" data-motion-split={mode}>
         {words.map((word, wordIndex) => (
-          <span className="split-text__word-mask" key={`${word}-${wordIndex}`}>
+          <Fragment key={`${word}-${wordIndex}`}>
+          <span className="split-text__word-mask">
             {mode === "characters" ? [...word].map((character, index) => <span className="split-text__character" data-motion-char key={`${character}-${index}`}>{character}</span>) : <span data-motion-word>{word}</span>}
           </span>
+          {wordIndex < words.length - 1 ? " " : null}
+          </Fragment>
         ))}
       </span>
     </span>

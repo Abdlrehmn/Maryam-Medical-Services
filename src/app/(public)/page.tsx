@@ -11,6 +11,7 @@ import {
   HomeHero,
   ProcurementProcess,
 } from "@/components/sections/homepage-sections";
+import { MarqueeStrip } from "@/components/sections/marquee-strip";
 
 export const metadata: Metadata = createPageMetadata(
   "Medical Equipment Supplier",
@@ -22,6 +23,7 @@ export default function HomePage() {
   return (
     <main id="main-content">
       <HomeHero />
+      <MarqueeStrip />
       <BusinessIntroduction />
       <CategoryShowcase />
       <FeaturedSection />

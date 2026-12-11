@@ -35,7 +35,7 @@ export function BrandLogo({ compact = false, className = "", href = "/", inverse
 
   return (
     <Link
-      aria-label={compact ? "Maryam Medical Services" : undefined}
+      aria-label={compact ? "Maryam Medical Services" : "Maryam Medical Services (MMS) home"}
       className={`brand-logo${compact ? " brand-logo--compact" : ""}${inverse ? " brand-logo--inverse" : ""}${className ? ` ${className}` : ""}`}
       href={href}
       onClick={onClick}

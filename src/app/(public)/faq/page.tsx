@@ -5,7 +5,7 @@ import { FAQAccordion } from "@/components/shared/faq-accordion";
 import { InquiryBand, PageHero } from "@/components/shared/page-structure";
 import { CategoryImagePlaceholder } from "@/components/placeholders/equipment-placeholders";
 
-export const metadata: Metadata = createPageMetadata("Medical Equipment FAQs", "Answers about sample listings, product sourcing inquiries, refurbished equipment and frontend-only quote forms.", "/faq");
+export const metadata: Metadata = createPageMetadata("Medical Equipment FAQs", "Answers about sample listings, product sourcing inquiries, refurbished equipment and quotation requests.", "/faq");
 
 const faqGroups = ["Products", "Equipment procurement", "Refurbished equipment", "Quotations", "Delivery", "Support", "General inquiries"];
 

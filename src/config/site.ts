@@ -13,6 +13,9 @@ function resolveSiteUrl(): URL {
 export const siteUrl = resolveSiteUrl();
 export const siteName = "Maryam Medical Services";
 
+// Search engines are blocked until NEXT_PUBLIC_ALLOW_INDEXING=true is set (do this at launch).
+export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
 export function resolveWhatsAppUrl(
   configuredNumberValue = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
   configuredUrl = process.env.NEXT_PUBLIC_MMS_WHATSAPP_URL,

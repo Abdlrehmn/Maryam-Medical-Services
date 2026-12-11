@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { defaultTheme } from "@/features/theme/default-theme";
 import { themeToStyle } from "@/features/theme/theme-style";
-import { siteName, siteUrl } from "@/config/site";
+import { allowIndexing, siteName, siteUrl } from "@/config/site";
 import "./globals.css";
 import "./public-site.css";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
+  ...(allowIndexing ? {} : { robots: { index: false, follow: false } }),
   title: { default: `${siteName} | Medical Equipment & Healthcare Supply`, template: `%s | ${siteName}` },
   description: "Medical equipment, healthcare supplies and procurement support from Maryam Medical Services.",
   openGraph: {

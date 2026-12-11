@@ -2,7 +2,7 @@
 
 MMS is a new, production-oriented digital platform for Maryam Medical Services, a medical equipment business. It will combine a public product and company website with a secure administrative workspace for managing the site's content and business inquiries. This is a new product with its own identity; any existing website is reference material only and does not define the MMS brand or implementation.
 
-> **Project status:** Phase 01 planning and architecture. No application, database, authentication, or later-phase feature has been implemented yet. The roadmap checkboxes remain unchecked until a phase is implemented, verified against its acceptance criteria, and accepted.
+> **Project status:** The public website and design system are implemented; inquiry forms are currently frontend-only and the catalog is static. Supabase, authentication, and backend inquiry handling are not yet configured. Phase 1 backend work is authorized in the development repository, but its acceptance criteria remain incomplete until implementation and verification are finished. Roadmap checkboxes must not be marked complete based on documentation or code alone.
 
 ## Vision
 

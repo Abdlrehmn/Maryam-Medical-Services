@@ -12,6 +12,7 @@ import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider
 import { PageTransition } from "@/components/motion/page-transition";
 import "./website.css";
 import "./skip-link.css";
+import "./motion-extras.css";
 import "lenis/dist/lenis.css";
 
 export const metadata: Metadata = {

@@ -18,7 +18,12 @@ const approach = [
   { icon: FileCheck2, title: "Confirm next steps", text: "Discuss the item-specific sourcing position and quotation details before making a decision." },
 ];
 
-const solutions = ["Hospital departments", "Clinics and care centers", "Healthcare facility projects", "Parts and supply requirements"];
+const solutions = [
+  { title: "Hospital departments", text: "ICU, NICU, operation theatre, dialysis, wards and more.", href: "/categories" },
+  { title: "Clinics and care centers", text: "Everyday equipment and disposables for smaller facilities.", href: "/products" },
+  { title: "Healthcare facility projects", text: "Plan equipment, installation coordination and support.", href: "/services" },
+  { title: "Parts and supply requirements", text: "Probes, sensors, leads and accessories by model.", href: "/parts-accessories" },
+];
 
 export function HomeHero() {
   return (
@@ -62,7 +67,7 @@ export function EquipmentRange() {
 }
 
 export function EquipmentSolutions() {
-  return <section className="solutions-section section-space" data-story-section="services"><div className="page-shell solutions-section__layout"><div><p className="eyebrow">Medical equipment solutions</p><h2>One requirement at a time. <em>Details matter.</em></h2><p>Use a focused inquiry to explain the equipment, parts or consumables your team is exploring.</p><Link className="button-outline" href="/services">Explore service areas <ArrowRight aria-hidden="true" size={16} /></Link></div><div className="solutions-list" data-technical-pathway><span aria-hidden="true" className="solutions-list__pathway" />{solutions.map((item, index) => <div key={item}><span>0{index + 1}</span><p>{item}</p><ArrowUpRight aria-hidden="true" size={17} /></div>)}</div></div></section>;
+  return <section className="solutions-section section-space" data-story-section="services"><div className="page-shell solutions-section__layout"><div><p className="eyebrow">Medical equipment solutions</p><h2>One requirement at a time. <em>Details matter.</em></h2><p>Use a focused inquiry to explain the equipment, parts or consumables your team is exploring.</p><Link className="button-outline" href="/services">Explore service areas <ArrowRight aria-hidden="true" size={16} /></Link></div><div className="solutions-list" data-technical-pathway><span aria-hidden="true" className="solutions-list__pathway" />{solutions.map((item, index) => <div key={item.title}><span>0{index + 1}</span><p><Link href={item.href} style={{ color: "inherit", textDecoration: "none" }}>{item.title}</Link><small style={{ display: "block", marginTop: 4, opacity: 0.75, fontSize: "0.82em", lineHeight: 1.45 }}>{item.text}</small></p><ArrowUpRight aria-hidden="true" size={17} /></div>)}</div></div></section>;
 }
 
 export function ProcurementProcess() {
@@ -75,6 +80,6 @@ export function FAQPreview() {
 }
 
 export function HomeContactCTA() {
-  return <section className="home-contact-cta" data-story-section="cta"><div className="page-shell home-contact-cta__inner"><div><p className="eyebrow">Start a conversation</p><h2>What does your facility <em>need?</em></h2><p>Prepare the details for a product or equipment inquiry. The current forms are frontend previews and do not transmit requests.</p></div><Magnetic className="button-primary button-primary--light" href="/contact">Connect with MMS <ArrowRight aria-hidden="true" size={17} /></Magnetic><Link className="home-contact-cta__contact" href="/request-quote"><MessageSquareText aria-hidden="true" size={17} /> Request a quote</Link></div></section>;
+  return <section className="home-contact-cta" data-story-section="cta"><div className="page-shell home-contact-cta__inner"><div><p className="eyebrow">Start a conversation</p><h2>What does your facility <em>need?</em></h2><p>Share the details for a product or equipment inquiry. MMS will use them to respond to your request.</p></div><Magnetic className="button-primary button-primary--light" href="/contact">Connect with MMS <ArrowRight aria-hidden="true" size={17} /></Magnetic><Link className="home-contact-cta__contact" href="/request-quote"><MessageSquareText aria-hidden="true" size={17} /> Request a quote</Link></div></section>;
 }
 

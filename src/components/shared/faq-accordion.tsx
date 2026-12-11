@@ -8,7 +8,7 @@ import { motionDuration } from "@/features/motion/motion-tokens";
 type FAQItem = { question: string; answer: string };
 
 export function FAQAccordion({ items, groupId }: { items: FAQItem[]; groupId: string }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return <div className="faq-accordion">{items.map((item, index) => {
     const isOpen = openIndex === index;

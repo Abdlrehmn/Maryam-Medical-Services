@@ -1,0 +1,149 @@
+/*
+  Additive motion polish. Uses individual transform properties (translate / scale)
+  and new class names only, so it never fights the existing GSAP / Motion transforms.
+*/
+
+/* ---------- Category marquee ---------- */
+.mx-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0;
+  background: var(--color-primary, #254a42);
+  color: #f6f8f3;
+  border-block: 1px solid rgb(169 197 183 / 0.25);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.mx-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: mx-marquee 46s linear infinite;
+}
+
+.mx-marquee:hover .mx-marquee__track {
+  animation-play-state: paused;
+}
+
+.mx-marquee__row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mx-marquee__row li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(20px, 2.4vw, 30px);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.mx-marquee__row i {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: #70a99a;
+  box-shadow: 0 0 0 0 rgb(112 169 154 / 0.6);
+  animation: mx-dot 2.4s ease-out infinite;
+}
+
+/* ---------- Image zoom on category / product cards ---------- */
+.directory-category-card__visual,
+.catalog-product-card__visual {
+  overflow: hidden;
+}
+
+.directory-category-card__visual > *,
+.catalog-product-card__visual > * {
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.directory-category-card:hover .directory-category-card__visual > *,
+.catalog-product-card:hover .catalog-product-card__visual > * {
+  scale: 1.06;
+}
+
+/* ---------- Link arrows, footer links, solution rows ---------- */
+.text-action svg,
+.button-text svg {
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-action:hover svg,
+.button-text:hover svg {
+  translate: 5px 0;
+}
+
+.public-site-footer__group a {
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-site-footer__group a:hover {
+  translate: 5px 0;
+}
+
+.solutions-list > div {
+  transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solutions-list > div:hover {
+  translate: 8px 0;
+}
+
+/* ---------- Gentle attention pulses ---------- */
+.button-primary--hero {
+  animation: mx-glow 3.4s ease-in-out infinite;
+}
+
+.floating-whatsapp {
+  animation: mx-ring 2.8s ease-out infinite;
+}
+
+@keyframes mx-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes mx-dot {
+  0% { box-shadow: 0 0 0 0 rgb(112 169 154 / 0.6); }
+  100% { box-shadow: 0 0 0 12px rgb(112 169 154 / 0); }
+}
+
+@keyframes mx-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(37 74 66 / 0); }
+  50% { box-shadow: 0 0 0 8px rgb(37 74 66 / 0.14); }
+}
+
+@keyframes mx-ring {
+  0% { box-shadow: 0 8px 22px rgb(0 0 0 / 0.18), 0 0 0 0 rgb(37 211 102 / 0.5); }
+  100% { box-shadow: 0 8px 22px rgb(0 0 0 / 0.18), 0 0 0 18px rgb(37 211 102 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-marquee__track,
+  .mx-marquee__row i,
+  .button-primary--hero,
+  .floating-whatsapp {
+    animation: none;
+  }
+
+  .mx-marquee {
+    overflow-x: auto;
+  }
+
+  .directory-category-card__visual > *,
+  .catalog-product-card__visual > *,
+  .text-action svg,
+  .button-text svg,
+  .public-site-footer__group a,
+  .solutions-list > div {
+    transition: none;
+  }
+}

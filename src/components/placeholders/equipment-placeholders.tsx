@@ -1,8 +1,18 @@
+import Image from "next/image";
 import {
   Activity, Baby, BedDouble, Cable, HeartPulse, House, Microscope, RefreshCw,
   ScanLine, Stethoscope, Syringe, Waves, type LucideIcon,
 } from "lucide-react";
 import type { EquipmentGlyph } from "@/features/catalog/catalog-data";
+import { categoryImages, productImages } from "@/features/media/product-images";
+
+function PhotoFrame({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={`equipment-photo ${className}`.trim()} style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", overflow: "hidden", borderRadius: "var(--radius-card, 18px)", background: "var(--color-surface, #eef2ec)" }}>
+      <Image alt={alt} fill sizes="(min-width: 1024px) 480px, 100vw" src={src} style={{ objectFit: "cover" }} />
+    </div>
+  );
+}
 
 const glyphs: Record<EquipmentGlyph, LucideIcon> = {
   refurbished: RefreshCw,
@@ -36,15 +46,23 @@ export function EquipmentPlaceholder({ glyph, label, className = "" }: { glyph: 
   );
 }
 
-export function ProductImagePlaceholder({ product, category }: { product: { name: string; categorySlug: string }; category: EquipmentGlyph }) {
+export function ProductImagePlaceholder({ product, category }: { product: { name: string; categorySlug: string; slug?: string }; category: EquipmentGlyph }) {
+  const photo = product.slug ? productImages[product.slug] : undefined;
+  if (photo) return <PhotoFrame alt={photo.alt ?? product.name} className="product-photo" src={photo.src} />;
   return <EquipmentPlaceholder className="product-image-placeholder" glyph={category} label={product.name} />;
 }
 
-export function CategoryImagePlaceholder({ category }: { category: { name: string; glyph: EquipmentGlyph } }) {
+export function CategoryImagePlaceholder({ category }: { category: { name: string; glyph: EquipmentGlyph; slug?: string } }) {
+  const photo = category.slug ? categoryImages[category.slug] : undefined;
+  if (photo) return <PhotoFrame alt={photo.alt ?? category.name} className="category-photo" src={photo.src} />;
   return <EquipmentPlaceholder className="category-image-placeholder" glyph={category.glyph} label={category.name} />;
 }
 
-export function ProductGalleryPlaceholder({ product, category }: { product: { name: string; categorySlug: string }; category: EquipmentGlyph }) {
+export function ProductGalleryPlaceholder({ product, category }: { product: { name: string; categorySlug: string; slug?: string }; category: EquipmentGlyph }) {
+  if (product.slug && productImages[product.slug]) {
+    return <div className="product-gallery-placeholder"><ProductImagePlaceholder category={category} product={product} /></div>;
+  }
+
   return (
     <div className="product-gallery-placeholder">
       <ProductImagePlaceholder category={category} product={product} />
